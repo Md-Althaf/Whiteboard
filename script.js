@@ -314,6 +314,63 @@ document.getElementById("save").addEventListener("click", () => {
 });
 
 
+document.addEventListener("keydown", function(e) {
+
+    if (e.target.tagName === "INPUT") {
+        return;
+    }
+
+    if (e.ctrlKey && e.key.toLowerCase() === "z") {
+
+        e.preventDefault();
+
+        document.getElementById("undo").click();
+
+    }
+
+    if (e.ctrlKey && e.key.toLowerCase() === "y") {
+
+        e.preventDefault();
+
+        document.getElementById("redo").click();
+
+    }
+
+    if (e.ctrlKey && e.key.toLowerCase() === "s") {
+
+        e.preventDefault();
+
+        document.getElementById("save").click();
+
+    }
+
+    if (e.key.toLowerCase() === "p") {
+
+        document.getElementById("pen").click();
+
+    }
+
+    if (e.key.toLowerCase() === "e") {
+
+        document.getElementById("eraser").click();
+
+    }
+
+    if (e.key.toLowerCase() === "l") {
+
+        document.getElementById("line").click();
+
+    }
+
+    if (e.key === "Delete") {
+
+        document.getElementById("clear").click();
+
+    }
+
+});
+
+
 window.addEventListener("resize", resizeCanvas);
 
 resizeCanvas();
