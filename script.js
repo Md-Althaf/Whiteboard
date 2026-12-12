@@ -16,6 +16,9 @@ const clear = document.getElementById("clear");
 const save = document.getElementById("save");
 const grid = document.getElementById("grid");
 
+const addImage = document.getElementById("add-image");
+const imageInput = document.getElementById("image-input");
+
 let currentTool = "pen";
 let currentColor = "#000000";
 let currentSize = 4;
@@ -153,8 +156,8 @@ canvas.addEventListener("pointerdown", function(event) {
         return;
     }
 
-    if (event.button !== 0) {
-    return;
+    if (event.button !== 0 || event.target !== canvas) {
+        return;
     }
 
     drawing = true;
@@ -227,6 +230,7 @@ function stopDrawing() {
 
 canvas.addEventListener("pointerup", stopDrawing);
 canvas.addEventListener("pointercancel", stopDrawing);
+canvas.addEventListener("lostpointercapture", stopDrawing);
 
 
 undo.addEventListener("click", function() {
@@ -258,6 +262,50 @@ save.addEventListener("click", function() {
     link.href = canvas.toDataURL("image/png");
 
     link.click();
+});
+
+
+addImage.addEventListener("click", function() {
+    imageInput.click();
+});
+
+
+imageInput.addEventListener("change", function() {
+    let file = imageInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    let image = new Image();
+    let reader = new FileReader();
+
+    reader.onload = function(event) {
+        image.onload = function() {
+            let width = image.width;
+            let height = image.height;
+
+            let scale = Math.min(
+                canvas.width / width,
+                canvas.height / height
+            );
+
+            width = width * scale;
+            height = height * scale;
+
+            let x = (canvas.width - width) / 2;
+            let y = (canvas.height - height) / 2;
+
+            ctx.drawImage(image, x, y, width, height);
+
+            saveHistory();
+            imageInput.value = "";
+        };
+
+        image.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
 });
 
 
