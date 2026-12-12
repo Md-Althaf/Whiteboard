@@ -3,6 +3,48 @@ main {
     position: relative;
     overflow: hidden;
 }
+body {
+    margin: 0;
+    padding: 15px;
+    background: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+main {
+    width: 100%;
+    height: 75vh;
+    background: white;
+    border: 1px solid black;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+main.grid-on {
+    background-image: radial-gradient(#cccccc 1px, transparent 1px);
+    background-size: 20px 20px;
+}
 
 #boardArea.grid-on {
     background-color: #111;

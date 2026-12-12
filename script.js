@@ -17,7 +17,7 @@ const save = document.getElementById("save");
 const grid = document.getElementById("grid");
 
 let currentTool = "pen";
-let currentColor = "#ffffff";
+let currentColor = "#000000";
 let currentSize = 4;
 
 let drawing = false;
@@ -28,21 +28,30 @@ let oldImage = null;
 let history = [];
 let historyIndex = -1;
 
-let showGrid = false;
-
 
 function resizeCanvas() {
-    let oldCanvas = document.createElement("canvas");
-
-    oldCanvas.width = canvas.width;
-    oldCanvas.height = canvas.height;
-
-    oldCanvas.getContext("2d").drawImage(canvas, 0, 0);
+    let oldImage = canvas.toDataURL();
 
     canvas.width = canvas.clientWidth;
     canvas.height = canvas.clientHeight;
 
-    ctx.drawImage(oldCanvas, 0, 0);
+    let image = new Image();
+
+    image.onload = function() {
+        ctx.drawImage(image, 0, 0);
+    };
+
+    image.src = oldImage;
+}
+
+
+function getPosition(event) {
+    let rect = canvas.getBoundingClientRect();
+
+    return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+    };
 }
 
 
@@ -98,34 +107,37 @@ color.addEventListener("input", function() {
 
 
 size.addEventListener("input", function() {
-    currentSize = size.value;
+    currentSize = Number(size.value);
 });
 
 
 canvas.addEventListener("pointerdown", function(event) {
 
-    if (event.button !== 0) {
-        return;
-    }
-
-    startX = event.offsetX;
-    startY = event.offsetY;
-
     if (currentTool === "text") {
-        let message = prompt("Enter your text:");
+        let position = getPosition(event);
+        let message = prompt("Enter text:");
 
         if (message) {
             ctx.fillStyle = currentColor;
             ctx.font = currentSize + "px Arial";
-            ctx.fillText(message, startX, startY);
+            ctx.fillText(message, position.x, position.y);
             saveHistory();
         }
 
         return;
     }
 
+    if (event.button !== 0 && event.pointerType === "mouse") {
+        return;
+    }
+
     drawing = true;
     canvas.setPointerCapture(event.pointerId);
+
+    let position = getPosition(event);
+
+    startX = position.x;
+    startY = position.y;
 
     if (currentTool === "line") {
         oldImage = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -143,25 +155,26 @@ canvas.addEventListener("pointermove", function(event) {
         return;
     }
 
+    let position = getPosition(event);
+
     if (currentTool === "line") {
         ctx.putImageData(oldImage, 0, 0);
 
         ctx.beginPath();
         ctx.moveTo(startX, startY);
-        ctx.lineTo(event.offsetX, event.offsetY);
+        ctx.lineTo(position.x, position.y);
 
         ctx.strokeStyle = currentColor;
         ctx.lineWidth = currentSize;
-        ctx.lineCap = "round";
         ctx.stroke();
 
         return;
     }
 
-    ctx.lineTo(event.offsetX, event.offsetY);
+    ctx.lineTo(position.x, position.y);
 
     if (currentTool === "eraser") {
-        ctx.strokeStyle = "#111";
+        ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = currentSize * 3;
     } else {
         ctx.strokeStyle = currentColor;
@@ -176,16 +189,13 @@ canvas.addEventListener("pointermove", function(event) {
 
 
 function stopDrawing() {
-
     if (!drawing) {
         return;
     }
 
     drawing = false;
     ctx.closePath();
-
     saveHistory();
-
 }
 
 
@@ -194,51 +204,39 @@ canvas.addEventListener("pointercancel", stopDrawing);
 
 
 undo.addEventListener("click", function() {
-
     if (historyIndex > 0) {
         historyIndex--;
         loadHistory(historyIndex);
     }
-
 });
 
 
 redo.addEventListener("click", function() {
-
     if (historyIndex < history.length - 1) {
         historyIndex++;
         loadHistory(historyIndex);
     }
-
 });
 
 
 clear.addEventListener("click", function() {
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     saveHistory();
-
 });
 
 
 save.addEventListener("click", function() {
-
     let link = document.createElement("a");
 
     link.download = "whiteboard.png";
     link.href = canvas.toDataURL("image/png");
 
     link.click();
-
 });
 
 
 grid.addEventListener("click", function() {
-
-    showGrid = !showGrid;
-
-    document.querySelector("main").classList.toggle("grid-on", showGrid);
-
+    document.getElementById("board-area").classList.toggle("grid-on");
 });
 
 
@@ -286,11 +284,7 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-window.addEventListener("resize", function() {
-    resizeCanvas();
-    saveHistory();
-});
+canvas.width = canvas.clientWidth;
+canvas.height = canvas.clientHeight;
 
-
-resizeCanvas();
 saveHistory();

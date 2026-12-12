@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,19 +11,16 @@
 
 <body>
 
-    <header>
-        <h2>Whiteboard</h2>
-        <span>Guest</span>
-    </header>
+    <h1>My Whiteboard</h1>
 
-    <section class="toolbar">
+    <div class="toolbar">
 
         <button id="pen">Pen</button>
         <button id="eraser">Eraser</button>
         <button id="line">Line</button>
         <button id="text">Text</button>
 
-        <input type="color" id="color" value="#ffffff">
+        <input type="color" id="color" value="#000000">
 
         <input type="range" id="size" min="1" max="30" value="4">
 
@@ -32,22 +30,11 @@
         <button id="save">Save</button>
         <button id="grid">Grid</button>
 
-    </section>
+    </div>
 
-    <main>
+    <main id="board-area">
         <canvas id="board"></canvas>
     </main>
-
-    <footer>
-        <span>WHITEBOARD</span>
-        <span>LOCAL MODE</span>
-    </footer>
-
-    <div class="shortcuts">
-        P - Pen | E - Eraser | L - Line | T - Text |
-        Ctrl + Z - Undo | Ctrl + Y - Redo | Ctrl + S - Save |
-        Delete - Clear
-    </div>
 
     <script src="script.js"></script>
 
