@@ -1,0 +1,34 @@
+const express = require("express");
+
+const http = require("http");
+const { Server } = require("socket.io");
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+
+app.get("/", function(req, res) {
+    res.sendFile(__dirname + "/index.html");
+});
+
+app.get("/style.css", function(req, res) {
+    res.sendFile(__dirname + "/style.css");
+});
+
+app.get("/script.js", function(req, res) {
+    res.sendFile(__dirname + "/script.js");
+});
+
+
+io.on("connection", function(socket) {
+    console.log("A user connected");
+
+    socket.on("disconnect", function() {
+        console.log("A user disconnected");
+    });
+});
+
+
+server.listen(process.env.PORT || 3000, function() {
+    console.log("Server is running");
+});

@@ -2,6 +2,12 @@
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
+const socket = io();
+
+socket.on("connect", function() {
+    console.log("connected to server");
+});
+
 const pen = document.getElementById("pen");
 const eraser = document.getElementById("eraser");
 const line = document.getElementById("line");
