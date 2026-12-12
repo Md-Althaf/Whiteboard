@@ -16,9 +16,12 @@ socket.on("draw", function(data) {
         remoteDrawings[data.userId] = {
             x: data.x,
             y: data.y,
+            startX: data.x,
+            startY: data.y,
             color: data.color,
             size: data.size,
-            tool: data.tool
+            tool: data.tool,
+            oldImage: ctx.getImageData(0, 0, canvas.width, canvas.height)
         };
     }
 
@@ -29,9 +32,18 @@ socket.on("draw", function(data) {
             return;
         }
 
-        ctx.beginPath();
-        ctx.moveTo(drawing.x, drawing.y);
-        ctx.lineTo(data.x, data.y);
+        if (drawing.tool === "line") {
+            ctx.putImageData(drawing.oldImage, 0, 0);
+
+            ctx.beginPath();
+            ctx.moveTo(drawing.startX, drawing.startY);
+            ctx.lineTo(data.x, data.y);
+
+        } else {
+            ctx.beginPath();
+            ctx.moveTo(drawing.x, drawing.y);
+            ctx.lineTo(data.x, data.y);
+        }
 
         if (drawing.tool === "eraser") {
             ctx.strokeStyle = "#ffffff";
@@ -225,7 +237,7 @@ canvas.addEventListener("pointerdown", function(event) {
         oldImage = ctx.getImageData(0, 0, canvas.width, canvas.height);
     }
 
-    if (currentTool === "pen" || currentTool === "eraser") {
+    if (currentTool === "pen" || currentTool === "eraser" || currentTool === "line") {
         socket.emit("draw", {
             type: "start",
             x: startX,
@@ -261,6 +273,12 @@ canvas.addEventListener("pointermove", function(event) {
         ctx.lineWidth = currentSize;
         ctx.stroke();
 
+        socket.emit("draw", {
+            type: "move",
+            x: position.x,
+            y: position.y
+        });
+
         return;
     }
 
@@ -295,7 +313,7 @@ function stopDrawing() {
     drawing = false;
     ctx.closePath();
 
-    if (currentTool === "pen" || currentTool === "eraser") {
+    if (currentTool === "pen" || currentTool === "eraser" || currentTool === "line") {
         socket.emit("draw", {
             type: "end"
         });
