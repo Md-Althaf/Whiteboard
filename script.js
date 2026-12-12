@@ -81,23 +81,49 @@ function loadHistory(index) {
 }
 
 
+function selectTool(tool) {
+    currentTool = tool;
+
+    pen.classList.remove("active");
+    eraser.classList.remove("active");
+    line.classList.remove("active");
+    text.classList.remove("active");
+
+    if (tool === "pen") {
+        pen.classList.add("active");
+    }
+
+    if (tool === "eraser") {
+        eraser.classList.add("active");
+    }
+
+    if (tool === "line") {
+        line.classList.add("active");
+    }
+
+    if (tool === "text") {
+        text.classList.add("active");
+    }
+}
+
+
 pen.addEventListener("click", function() {
-    currentTool = "pen";
+    selectTool("pen");
 });
 
 
 eraser.addEventListener("click", function() {
-    currentTool = "eraser";
+    selectTool("eraser");
 });
 
 
 line.addEventListener("click", function() {
-    currentTool = "line";
+    selectTool("line");
 });
 
 
 text.addEventListener("click", function() {
-    currentTool = "text";
+    selectTool("text");
 });
 
 
@@ -247,19 +273,19 @@ document.addEventListener("keydown", function(event) {
     }
 
     if (event.key.toLowerCase() === "p") {
-        currentTool = "pen";
+        selectTool("pen");
     }
 
     if (event.key.toLowerCase() === "e") {
-        currentTool = "eraser";
+        selectTool("eraser");
     }
 
     if (event.key.toLowerCase() === "l") {
-        currentTool = "line";
+        selectTool("line");
     }
 
     if (event.key.toLowerCase() === "t") {
-        currentTool = "text";
+        selectTool("text");
     }
 
     if (event.ctrlKey && event.key.toLowerCase() === "z") {
@@ -287,4 +313,6 @@ document.addEventListener("keydown", function(event) {
 canvas.width = canvas.clientWidth;
 canvas.height = canvas.clientHeight;
 
+selectTool("pen");
 saveHistory();
+    

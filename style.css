@@ -55,3 +55,9 @@ main.grid-on {
 #board {
     background: transparent;
 }
+
+
+button.active {
+    background: green;
+    color: white;
+}
