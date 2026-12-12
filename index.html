@@ -1,90 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Whiteboard</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whiteboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
+    <header>
+        <h2>Whiteboard</h2>
+        <span>Guest</span>
+    </header>
 
-<h2>whiteboard.</h2>
+    <section class="toolbar">
 
-<div class="user">
+        <button id="pen">Pen</button>
+        <button id="eraser">Eraser</button>
+        <button id="line">Line</button>
+        <button id="text">Text</button>
 
-<span>Guest</span>
+        <input type="color" id="color" value="#ffffff">
 
-</div>
+        <input type="range" id="size" min="1" max="30" value="4">
 
-</header>
+        <button id="undo">Undo</button>
+        <button id="redo">Redo</button>
+        <button id="clear">Clear</button>
+        <button id="save">Save</button>
+        <button id="grid">Grid</button>
 
-<section class="toolbar">
+    </section>
 
-<button id="pen" class="active">Pen</button>
+    <main>
+        <canvas id="board"></canvas>
+    </main>
 
-<button id="eraser">Eraser</button>
+    <footer>
+        <span>WHITEBOARD</span>
+        <span>LOCAL MODE</span>
+    </footer>
 
-<button id="line">Line</button>
+    <div class="shortcuts">
+        P - Pen | E - Eraser | L - Line | T - Text |
+        Ctrl + Z - Undo | Ctrl + Y - Redo | Ctrl + S - Save |
+        Delete - Clear
+    </div>
 
-<input type="color" id="color" value="#ffffff">
-
-<label>Size</label>
-
-<input type="range" id="size" min="1" max="30" value="4">
-
-<button id="undo">Undo</button>
-
-<button id="redo">Redo</button>
-
-<button id="clear">Clear</button>
-
-<button id="save">Save</button>
-
-<button id="grid">Grid</button>
-
-</section>
-
-<main>
-
-<canvas id="board"></canvas>
-
-</main>
-
-<footer>
-
-<span>WHITEBOARD</span>
-
-<span>LOCAL MODE</span>
-
-</footer>
-
-<div class="shortcuts">
-
-<span>P - Pen</span>
-
-<span>E - Eraser</span>
-
-<span>L - Line</span>
-
-<span>Ctrl + Z - Undo</span>
-
-<span>Ctrl + Y - Redo</span>
-
-<span>Ctrl + S - Save</span>
-
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
