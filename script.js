@@ -153,8 +153,8 @@ canvas.addEventListener("pointerdown", function(event) {
         return;
     }
 
-    if (event.button !== 0 && event.pointerType === "mouse") {
-        return;
+    if (event.button !== 0) {
+    return;
     }
 
     drawing = true;
@@ -315,4 +315,3 @@ canvas.height = canvas.clientHeight;
 
 selectTool("pen");
 saveHistory();
-    
