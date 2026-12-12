@@ -1,3 +1,4 @@
+
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
@@ -22,7 +23,6 @@ let currentSize = 4;
 let drawing = false;
 let startX = 0;
 let startY = 0;
-
 let oldImage = null;
 
 let history = [];
@@ -33,6 +33,7 @@ let showGrid = false;
 
 function resizeCanvas() {
     let oldCanvas = document.createElement("canvas");
+
     oldCanvas.width = canvas.width;
     oldCanvas.height = canvas.height;
 
@@ -41,17 +42,7 @@ function resizeCanvas() {
     canvas.width = canvas.clientWidth;
     canvas.height = canvas.clientHeight;
 
-    ctx.drawImage(
-        oldCanvas,
-        0,
-        0,
-        oldCanvas.width,
-        oldCanvas.height,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
+    ctx.drawImage(oldCanvas, 0, 0);
 }
 
 
@@ -72,12 +63,12 @@ function loadHistory(index) {
 
     let image = new Image();
 
-    image.src = history[index];
-
     image.onload = function() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(image, 0, 0);
     };
+
+    image.src = history[index];
 }
 
 
@@ -113,6 +104,10 @@ size.addEventListener("input", function() {
 
 canvas.addEventListener("pointerdown", function(event) {
 
+    if (event.button !== 0) {
+        return;
+    }
+
     startX = event.offsetX;
     startY = event.offsetY;
 
@@ -130,7 +125,6 @@ canvas.addEventListener("pointerdown", function(event) {
     }
 
     drawing = true;
-
     canvas.setPointerCapture(event.pointerId);
 
     if (currentTool === "line") {
@@ -181,27 +175,22 @@ canvas.addEventListener("pointermove", function(event) {
 });
 
 
-canvas.addEventListener("pointerup", function() {
+function stopDrawing() {
 
     if (!drawing) {
         return;
     }
 
     drawing = false;
-
     ctx.closePath();
 
     saveHistory();
 
-});
+}
 
 
-canvas.addEventListener("pointercancel", function() {
-    if (drawing) {
-        drawing = false;
-        saveHistory();
-    }
-});
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
 
 
 undo.addEventListener("click", function() {
@@ -227,7 +216,6 @@ redo.addEventListener("click", function() {
 clear.addEventListener("click", function() {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     saveHistory();
 
 });
