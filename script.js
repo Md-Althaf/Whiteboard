@@ -4,8 +4,55 @@ const ctx = canvas.getContext("2d");
 
 const socket = io();
 
+let remoteDrawings = {};
+
 socket.on("connect", function() {
     console.log("connected to server");
+});
+
+socket.on("draw", function(data) {
+
+    if (data.type === "start") {
+        remoteDrawings[data.userId] = {
+            x: data.x,
+            y: data.y,
+            color: data.color,
+            size: data.size,
+            tool: data.tool
+        };
+    }
+
+    if (data.type === "move") {
+        let drawing = remoteDrawings[data.userId];
+
+        if (!drawing) {
+            return;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(drawing.x, drawing.y);
+        ctx.lineTo(data.x, data.y);
+
+        if (drawing.tool === "eraser") {
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = drawing.size * 3;
+        } else {
+            ctx.strokeStyle = drawing.color;
+            ctx.lineWidth = drawing.size;
+        }
+
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+
+        drawing.x = data.x;
+        drawing.y = data.y;
+    }
+
+    if (data.type === "end") {
+        delete remoteDrawings[data.userId];
+    }
+
 });
 
 const pen = document.getElementById("pen");
@@ -178,6 +225,17 @@ canvas.addEventListener("pointerdown", function(event) {
         oldImage = ctx.getImageData(0, 0, canvas.width, canvas.height);
     }
 
+    if (currentTool === "pen" || currentTool === "eraser") {
+        socket.emit("draw", {
+            type: "start",
+            x: startX,
+            y: startY,
+            color: currentColor,
+            size: currentSize,
+            tool: currentTool
+        });
+    }
+
     ctx.beginPath();
     ctx.moveTo(startX, startY);
 
@@ -220,6 +278,12 @@ canvas.addEventListener("pointermove", function(event) {
     ctx.lineJoin = "round";
     ctx.stroke();
 
+    socket.emit("draw", {
+        type: "move",
+        x: position.x,
+        y: position.y
+    });
+
 });
 
 
@@ -230,6 +294,13 @@ function stopDrawing() {
 
     drawing = false;
     ctx.closePath();
+
+    if (currentTool === "pen" || currentTool === "eraser") {
+        socket.emit("draw", {
+            type: "end"
+        });
+    }
+
     saveHistory();
 }
 
