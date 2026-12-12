@@ -1,3 +1,4 @@
+
 const express = require("express");
 
 const http = require("http");
@@ -22,6 +23,15 @@ app.get("/script.js", function(req, res) {
 
 io.on("connection", function(socket) {
     console.log("A user connected");
+
+    socket.on("draw", function(data) {
+        console.log("Drawing received:", data);
+
+        socket.broadcast.emit("draw", {
+            ...data,
+            userId: socket.id
+        });
+    });
 
     socket.on("disconnect", function() {
         console.log("A user disconnected");
