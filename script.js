@@ -25,7 +25,7 @@ let startY = 0;
 
 let oldCanvas;
 
-let gridOn = false;
+let showGrid = false;
 
 
 function resizeCanvas() {
@@ -318,9 +318,9 @@ document.getElementById("save").addEventListener("click", () => {
 
 document.getElementById("grid").addEventListener("click", () => {
 
-    gridOn = !gridOn;
+    showGrid = !showGrid;
 
-    document.getElementById("boardArea").classList.toggle("grid-on", gridOn);
+    document.querySelector("main").classList.toggle("grid-on", showGrid);
 
 });
 
