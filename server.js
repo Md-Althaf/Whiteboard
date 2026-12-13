@@ -1,4 +1,3 @@
-
 const express = require("express");
 
 const http = require("http");
@@ -18,6 +17,10 @@ app.get("/style.css", function(req, res) {
 
 app.get("/script.js", function(req, res) {
     res.sendFile(__dirname + "/script.js");
+});
+
+app.get("/firebase.js", function(req, res) {
+    res.sendFile(__dirname + "/firebase.js");
 });
 
 

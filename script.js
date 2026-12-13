@@ -1,5 +1,4 @@
-
-const canvas = document.getElementById("board");
+    const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
 const socket = io();
