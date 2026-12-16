@@ -1,4 +1,3 @@
-
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
@@ -92,7 +91,6 @@ const referenceImage = document.getElementById("reference-image");
 const addReferenceImage = document.getElementById("add-reference-image");
 const referenceImageInput = document.getElementById("reference-image-input");
 
-const referenceTools = document.getElementById("reference-tools");
 const referenceOpacity = document.getElementById("reference-opacity");
 const opacityValue = document.getElementById("opacity-value");
 
@@ -116,7 +114,7 @@ let history = [];
 let historyIndex = -1;
 
 
-// reference image variables
+// reference image settings
 
 let referenceLoaded = false;
 
@@ -126,14 +124,13 @@ let referenceY = 0;
 let referenceScale = 1;
 let referenceOpacityValue = 0.5;
 
-let movingReference = false;
+let referenceDragging = false;
 
 let referenceStartX = 0;
 let referenceStartY = 0;
 
-let oldReferenceX = 0;
-let oldReferenceY = 0;
-
+let referenceMouseX = 0;
+let referenceMouseY = 0;
 
 
 function resizeCanvas() {
@@ -214,6 +211,237 @@ function selectTool(tool) {
 }
 
 
+// reference image functions
+
+function updateReferenceImage() {
+
+    referenceImage.style.left = referenceX + "px";
+    referenceImage.style.top = referenceY + "px";
+
+    referenceImage.style.transform = "scale(" + referenceScale + ")";
+
+    referenceImage.style.opacity = referenceOpacityValue;
+}
+
+
+function resetReferenceImage() {
+
+    if (!referenceLoaded) {
+        return;
+    }
+
+    let width = referenceImage.naturalWidth;
+    let height = referenceImage.naturalHeight;
+
+    let scale = Math.min(
+        boardArea.clientWidth / width,
+        boardArea.clientHeight / height,
+        1
+    );
+
+    width = width * scale;
+    height = height * scale;
+
+    referenceImage.style.width = width + "px";
+    referenceImage.style.height = height + "px";
+
+    referenceX = (boardArea.clientWidth - width) / 2;
+    referenceY = (boardArea.clientHeight - height) / 2;
+
+    referenceScale = 1;
+
+    referenceZoom.value = 100;
+    zoomValue.textContent = "100%";
+
+    updateReferenceImage();
+}
+
+
+function showReferenceImage(file) {
+
+    if (!file) {
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        referenceImage.onload = function() {
+
+            referenceLoaded = true;
+
+            referenceImage.hidden = false;
+
+            referenceOpacityValue = 0.5;
+
+            referenceOpacity.value = 50;
+            opacityValue.textContent = "50%";
+
+            resetReferenceImage();
+
+            updateReferenceImage();
+
+        };
+
+        referenceImage.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+addReferenceImage.addEventListener("click", function() {
+    referenceImageInput.click();
+});
+
+
+referenceImageInput.addEventListener("change", function() {
+
+    let file = referenceImageInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    showReferenceImage(file);
+
+});
+
+
+referenceOpacity.addEventListener("input", function() {
+
+    referenceOpacityValue = referenceOpacity.value / 100;
+
+    opacityValue.textContent = referenceOpacity.value + "%";
+
+    referenceImage.style.opacity = referenceOpacityValue;
+
+});
+
+
+referenceZoom.addEventListener("input", function() {
+
+    referenceScale = referenceZoom.value / 100;
+
+    zoomValue.textContent = referenceZoom.value + "%";
+
+    updateReferenceImage();
+
+});
+
+
+resetReference.addEventListener("click", function() {
+    resetReferenceImage();
+});
+
+
+removeReference.addEventListener("click", function() {
+
+    referenceImage.src = "";
+
+    referenceImage.hidden = true;
+
+    referenceLoaded = false;
+
+    referenceX = 0;
+    referenceY = 0;
+
+    referenceScale = 1;
+
+    referenceOpacityValue = 0.5;
+
+    referenceOpacity.value = 50;
+    opacityValue.textContent = "50%";
+
+    referenceZoom.value = 100;
+    zoomValue.textContent = "100%";
+
+    referenceImageInput.value = "";
+
+});
+
+
+// middle mouse button moves the reference image
+
+boardArea.addEventListener("mousedown", function(event) {
+
+    if (event.button !== 1 || !referenceLoaded) {
+        return;
+    }
+
+    event.preventDefault();
+
+    referenceDragging = true;
+
+    referenceMouseX = event.clientX;
+    referenceMouseY = event.clientY;
+
+    referenceStartX = referenceX;
+    referenceStartY = referenceY;
+
+});
+
+
+document.addEventListener("mousemove", function(event) {
+
+    if (!referenceDragging) {
+        return;
+    }
+
+    let moveX = event.clientX - referenceMouseX;
+    let moveY = event.clientY - referenceMouseY;
+
+    referenceX = referenceStartX + moveX;
+    referenceY = referenceStartY + moveY;
+
+    updateReferenceImage();
+
+});
+
+
+document.addEventListener("mouseup", function(event) {
+
+    if (event.button === 1) {
+        referenceDragging = false;
+    }
+
+});
+
+
+// mouse wheel zoom
+
+boardArea.addEventListener("wheel", function(event) {
+
+    if (!referenceLoaded) {
+        return;
+    }
+
+    event.preventDefault();
+
+    let change = event.deltaY < 0 ? 5 : -5;
+
+    let newZoom = Number(referenceZoom.value) + change;
+
+    if (newZoom < 20) {
+        newZoom = 20;
+    }
+
+    if (newZoom > 300) {
+        newZoom = 300;
+    }
+
+    referenceZoom.value = newZoom;
+
+    referenceScale = newZoom / 100;
+
+    zoomValue.textContent = newZoom + "%";
+
+    updateReferenceImage();
+
+}, { passive: false });
+
+
 pen.addEventListener("click", function() {
     selectTool("pen");
 });
@@ -242,7 +470,6 @@ color.addEventListener("input", function() {
 size.addEventListener("input", function() {
     currentSize = Number(size.value);
 });
-
 
 
 canvas.addEventListener("pointerdown", function(event) {
@@ -368,7 +595,6 @@ canvas.addEventListener("pointercancel", stopDrawing);
 canvas.addEventListener("lostpointercapture", stopDrawing);
 
 
-
 undo.addEventListener("click", function() {
     if (historyIndex > 0) {
         historyIndex--;
@@ -401,15 +627,13 @@ save.addEventListener("click", function() {
 });
 
 
-
-// normal image upload
-
 addImage.addEventListener("click", function() {
     imageInput.click();
 });
 
 
 imageInput.addEventListener("change", function() {
+
     let file = imageInput.files[0];
 
     if (!file) {
@@ -420,7 +644,9 @@ imageInput.addEventListener("change", function() {
     let reader = new FileReader();
 
     reader.onload = function(event) {
+
         image.onload = function() {
+
             let width = image.width;
             let height = image.height;
 
@@ -439,283 +665,25 @@ imageInput.addEventListener("change", function() {
 
             saveHistory();
             imageInput.value = "";
+
         };
 
         image.src = event.target.result;
     };
 
     reader.readAsDataURL(file);
-});
-
-
-
-// reference image functions
-
-
-function updateReferenceImage() {
-
-    referenceImage.style.left = "50%";
-    referenceImage.style.top = "50%";
-
-    referenceImage.style.marginLeft = referenceX + "px";
-    referenceImage.style.marginTop = referenceY + "px";
-
-    referenceImage.style.transform =
-        "translate(-50%, -50%) scale(" + referenceScale + ")";
-
-    referenceImage.style.opacity = referenceOpacityValue;
-
-}
-
-
-function showReferenceImage(image) {
-
-    referenceImage.src = image;
-
-    referenceImage.hidden = false;
-
-    referenceTools.hidden = false;
-
-    referenceX = 0;
-    referenceY = 0;
-
-    referenceScale = 1;
-    referenceOpacityValue = 0.5;
-
-    referenceOpacity.value = 50;
-    opacityValue.textContent = "50%";
-
-    referenceZoom.value = 100;
-    zoomValue.textContent = "100%";
-
-    updateReferenceImage();
-
-    referenceLoaded = true;
-
-}
-
-
-addReferenceImage.addEventListener("click", function() {
-
-    referenceImageInput.click();
 
 });
 
-
-referenceImageInput.addEventListener("change", function() {
-
-    let file = referenceImageInput.files[0];
-
-    if (!file) {
-        return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-        alert("Please select an image");
-        referenceImageInput.value = "";
-        return;
-    }
-
-    let reader = new FileReader();
-
-    reader.onload = function(event) {
-
-        showReferenceImage(event.target.result);
-
-    };
-
-    reader.readAsDataURL(file);
-
-});
-
-
-
-referenceOpacity.addEventListener("input", function() {
-
-    referenceOpacityValue = referenceOpacity.value / 100;
-
-    opacityValue.textContent = referenceOpacity.value + "%";
-
-    referenceImage.style.opacity = referenceOpacityValue;
-
-});
-
-
-
-referenceZoom.addEventListener("input", function() {
-
-    referenceScale = referenceZoom.value / 100;
-
-    zoomValue.textContent = referenceZoom.value + "%";
-
-    updateReferenceImage();
-
-});
-
-
-
-boardArea.addEventListener("pointerdown", function(event) {
-
-    if (!referenceLoaded) {
-        return;
-    }
-
-    if (event.button === 1) {
-
-        movingReference = true;
-
-        referenceStartX = event.clientX;
-        referenceStartY = event.clientY;
-
-        oldReferenceX = referenceX;
-        oldReferenceY = referenceY;
-
-        boardArea.setPointerCapture(event.pointerId);
-
-        event.preventDefault();
-
-    }
-
-});
-
-
-
-boardArea.addEventListener("pointermove", function(event) {
-
-    if (!movingReference) {
-        return;
-    }
-
-    referenceX = oldReferenceX + (event.clientX - referenceStartX);
-
-    referenceY = oldReferenceY + (event.clientY - referenceStartY);
-
-    updateReferenceImage();
-
-});
-
-
-
-boardArea.addEventListener("pointerup", function(event) {
-
-    if (event.button === 1) {
-        movingReference = false;
-    }
-
-});
-
-
-boardArea.addEventListener("pointercancel", function() {
-
-    movingReference = false;
-
-});
-
-
-
-boardArea.addEventListener("wheel", function(event) {
-
-    if (!referenceLoaded) {
-        return;
-    }
-
-    event.preventDefault();
-
-    if (event.deltaY < 0) {
-        referenceScale = referenceScale + 0.05;
-    } else {
-        referenceScale = referenceScale - 0.05;
-    }
-
-    if (referenceScale < 0.1) {
-        referenceScale = 0.1;
-    }
-
-    if (referenceScale > 3) {
-        referenceScale = 3;
-    }
-
-    referenceZoom.value = referenceScale * 100;
-
-    zoomValue.textContent = Math.round(referenceScale * 100) + "%";
-
-    updateReferenceImage();
-
-}, { passive: false });
-
-
-
-resetReference.addEventListener("click", function() {
-
-    referenceX = 0;
-    referenceY = 0;
-
-    referenceScale = 1;
-
-    referenceZoom.value = 100;
-
-    zoomValue.textContent = "100%";
-
-    updateReferenceImage();
-
-});
-
-
-
-removeReference.addEventListener("click", function() {
-
-    referenceImage.src = "";
-
-    referenceImage.hidden = true;
-
-    referenceTools.hidden = true;
-
-    referenceLoaded = false;
-
-    referenceX = 0;
-    referenceY = 0;
-
-    referenceScale = 1;
-
-    referenceOpacityValue = 0.5;
-
-    referenceImageInput.value = "";
-
-});
-
-
-
-boardArea.addEventListener("mousedown", function(event) {
-
-    if (event.button === 1) {
-        event.preventDefault();
-    }
-
-});
-
-
-
-referenceImage.addEventListener("dragstart", function(event) {
-
-    event.preventDefault();
-
-});
-
-
-
-// grid
 
 grid.addEventListener("click", function() {
-    boardArea.classList.toggle("grid-on");
+    document.getElementById("board-area").classList.toggle("grid-on");
 });
 
-
-
-// keyboard shortcuts
 
 document.addEventListener("keydown", function(event) {
 
-    if (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA") {
+    if (event.target.tagName === "INPUT") {
         return;
     }
 
@@ -755,7 +723,6 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
-
 
 
 auth.onAuthStateChanged(function(user) {
