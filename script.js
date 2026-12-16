@@ -1,4 +1,4 @@
-    const canvas = document.getElementById("board");
+const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
 const socket = io();
@@ -8,6 +8,7 @@ let remoteDrawings = {};
 socket.on("connect", function() {
     console.log("connected to server");
 });
+
 
 socket.on("draw", function(data) {
 
@@ -65,6 +66,7 @@ socket.on("draw", function(data) {
     }
 
 });
+
 
 const pen = document.getElementById("pen");
 const eraser = document.getElementById("eraser");
@@ -452,8 +454,16 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-canvas.width = canvas.clientWidth;
-canvas.height = canvas.clientHeight;
+auth.onAuthStateChanged(function(user) {
 
-selectTool("pen");
-saveHistory();
+    if (user) {
+
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+
+        selectTool("pen");
+        saveHistory();
+
+    }
+
+});
