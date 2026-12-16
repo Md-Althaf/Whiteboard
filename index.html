@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Whiteboard</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -18,46 +21,174 @@
 
     <h1>My Whiteboard</h1>
 
+
     <div id="login">
+
         <h2>Welcome to Whiteboard</h2>
+
         <p>Sign in to continue</p>
-        <button id="google-login">Sign in with Google</button>
+
+        <button id="google-login">
+            Sign in with Google
+        </button>
+
     </div>
 
+
     <div id="account" hidden>
+
         <span id="user-name"></span>
-        <button id="logout">Logout</button>
+
+        <button id="logout">
+            Logout
+        </button>
+
     </div>
+
 
     <div class="toolbar" hidden>
 
         <button id="pen">Pen</button>
+
         <button id="eraser">Eraser</button>
+
         <button id="line">Line</button>
+
         <button id="text">Text</button>
 
-        <input type="color" id="color" value="#000000">
 
-        <input type="range" id="size" min="1" max="30" value="4">
+        <input
+            type="color"
+            id="color"
+            value="#000000"
+        >
+
+        <input
+            type="range"
+            id="size"
+            min="1"
+            max="30"
+            value="4"
+        >
+
 
         <button id="undo">Undo</button>
+
         <button id="redo">Redo</button>
+
         <button id="clear">Clear</button>
+
         <button id="save">Save</button>
-        <button id="add-image">Add Image</button>
-        <input type="file" id="image-input" accept="image/*" hidden>
-        <button id="grid">Grid</button>
+
+
+        <button id="add-image">
+            Add Image
+        </button>
+
+        <input
+            type="file"
+            id="image-input"
+            accept="image/*"
+            hidden
+        >
+
+
+        <button id="grid">
+            Grid
+        </button>
 
     </div>
 
+
+    <div id="reference-tools" hidden>
+
+        <h3>Reference Image</h3>
+
+
+        <div class="reference-control">
+
+            <label for="reference-opacity">
+                Opacity
+            </label>
+
+            <input
+                type="range"
+                id="reference-opacity"
+                min="0"
+                max="100"
+                value="50"
+            >
+
+            <span id="opacity-value">
+                50%
+            </span>
+
+        </div>
+
+
+        <div class="reference-control">
+
+            <label for="reference-zoom">
+                Zoom
+            </label>
+
+            <input
+                type="range"
+                id="reference-zoom"
+                min="10"
+                max="300"
+                value="100"
+            >
+
+            <span id="zoom-value">
+                100%
+            </span>
+
+        </div>
+
+
+        <button id="reset-reference">
+            Reset Position
+        </button>
+
+        <button id="remove-reference">
+            Remove Image
+        </button>
+
+
+        <p>
+            Hold the middle mouse button and drag to move the image.
+        </p>
+
+        <p>
+            Use the mouse wheel to zoom.
+        </p>
+
+    </div>
+
+
     <main id="board-area" hidden>
+
+        <img
+            id="reference-image"
+            hidden
+            draggable="false"
+        >
+
         <canvas id="board"></canvas>
+
     </main>
 
+
+
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+
     <script src="/firebase.js"></script>
+
     <script src="/socket.io/socket.io.js"></script>
+
     <script src="script.js"></script>
 
 </body>
