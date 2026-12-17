@@ -1,3 +1,4 @@
+
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
@@ -114,6 +115,23 @@ let history = [];
 let historyIndex = -1;
 
 
+// workspace settings
+
+let world = document.getElementById("world");
+
+let worldWidth = 3000;
+let worldHeight = 2000;
+
+let spacePressed = false;
+let movingBoard = false;
+
+let boardMouseX = 0;
+let boardMouseY = 0;
+
+let boardScrollX = 0;
+let boardScrollY = 0;
+
+
 // reference image settings
 
 let referenceLoaded = false;
@@ -131,6 +149,45 @@ let referenceStartY = 0;
 
 let referenceMouseX = 0;
 let referenceMouseY = 0;
+
+
+// make the bigger workspace
+
+function setupWorld() {
+
+    if (!world) {
+
+        world = document.createElement("div");
+        world.id = "world";
+
+        boardArea.insertBefore(world, boardArea.firstChild);
+
+        world.appendChild(referenceImage);
+        world.appendChild(canvas);
+
+    }
+
+    boardArea.style.overflow = "auto";
+    boardArea.style.position = "relative";
+
+    world.style.position = "relative";
+    world.style.width = worldWidth + "px";
+    world.style.height = worldHeight + "px";
+
+    referenceImage.style.position = "absolute";
+    referenceImage.style.maxWidth = "none";
+    referenceImage.style.maxHeight = "none";
+    referenceImage.style.pointerEvents = "none";
+    referenceImage.style.zIndex = "1";
+
+    canvas.style.position = "absolute";
+    canvas.style.left = "0px";
+    canvas.style.top = "0px";
+    canvas.style.width = worldWidth + "px";
+    canvas.style.height = worldHeight + "px";
+    canvas.style.zIndex = "2";
+
+}
 
 
 function resizeCanvas() {
@@ -234,8 +291,8 @@ function resetReferenceImage() {
     let height = referenceImage.naturalHeight;
 
     let scale = Math.min(
-        boardArea.clientWidth / width,
-        boardArea.clientHeight / height,
+        world.clientWidth / width,
+        world.clientHeight / height,
         1
     );
 
@@ -245,8 +302,8 @@ function resetReferenceImage() {
     referenceImage.style.width = width + "px";
     referenceImage.style.height = height + "px";
 
-    referenceX = (boardArea.clientWidth - width) / 2;
-    referenceY = (boardArea.clientHeight - height) / 2;
+    referenceX = (world.clientWidth - width) / 2;
+    referenceY = (world.clientHeight - height) / 2;
 
     referenceScale = 1;
 
@@ -363,8 +420,24 @@ removeReference.addEventListener("click", function() {
 
 
 // middle mouse button moves the reference image
+// space + left mouse moves the whole board
 
 boardArea.addEventListener("mousedown", function(event) {
+
+    if (spacePressed && event.button === 0) {
+
+        event.preventDefault();
+
+        movingBoard = true;
+
+        boardMouseX = event.clientX;
+        boardMouseY = event.clientY;
+
+        boardScrollX = boardArea.scrollLeft;
+        boardScrollY = boardArea.scrollTop;
+
+        return;
+    }
 
     if (event.button !== 1 || !referenceLoaded) {
         return;
@@ -385,6 +458,17 @@ boardArea.addEventListener("mousedown", function(event) {
 
 document.addEventListener("mousemove", function(event) {
 
+    if (movingBoard) {
+
+        let moveX = event.clientX - boardMouseX;
+        let moveY = event.clientY - boardMouseY;
+
+        boardArea.scrollLeft = boardScrollX - moveX;
+        boardArea.scrollTop = boardScrollY - moveY;
+
+        return;
+    }
+
     if (!referenceDragging) {
         return;
     }
@@ -402,6 +486,10 @@ document.addEventListener("mousemove", function(event) {
 
 document.addEventListener("mouseup", function(event) {
 
+    if (event.button === 0) {
+        movingBoard = false;
+    }
+
     if (event.button === 1) {
         referenceDragging = false;
     }
@@ -409,7 +497,7 @@ document.addEventListener("mouseup", function(event) {
 });
 
 
-// mouse wheel zoom
+// mouse wheel zooms the reference image for now
 
 boardArea.addEventListener("wheel", function(event) {
 
@@ -473,6 +561,10 @@ size.addEventListener("input", function() {
 
 
 canvas.addEventListener("pointerdown", function(event) {
+
+    if (spacePressed) {
+        return;
+    }
 
     if (currentTool === "text") {
         let position = getPosition(event);
@@ -683,7 +775,12 @@ grid.addEventListener("click", function() {
 
 document.addEventListener("keydown", function(event) {
 
-    if (event.target.tagName === "INPUT") {
+    if (event.code === "Space" && event.target.tagName !== "INPUT" && event.target.tagName !== "TEXTAREA") {
+        event.preventDefault();
+        spacePressed = true;
+    }
+
+    if (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA") {
         return;
     }
 
@@ -725,14 +822,33 @@ document.addEventListener("keydown", function(event) {
 });
 
 
+document.addEventListener("keyup", function(event) {
+
+    if (event.code === "Space") {
+        spacePressed = false;
+        movingBoard = false;
+    }
+
+});
+
+
+window.addEventListener("blur", function() {
+    spacePressed = false;
+    movingBoard = false;
+    referenceDragging = false;
+});
+
+
 auth.onAuthStateChanged(function(user) {
 
     if (user) {
 
         boardArea.hidden = false;
 
-        canvas.width = canvas.clientWidth;
-        canvas.height = canvas.clientHeight;
+        setupWorld();
+
+        canvas.width = worldWidth;
+        canvas.height = worldHeight;
 
         selectTool("pen");
         saveHistory();
