@@ -729,11 +729,17 @@ auth.onAuthStateChanged(function(user) {
 
     if (user) {
 
+        boardArea.hidden = false;
+
         canvas.width = canvas.clientWidth;
         canvas.height = canvas.clientHeight;
 
         selectTool("pen");
         saveHistory();
+
+    } else {
+
+        boardArea.hidden = true;
 
     }
 
