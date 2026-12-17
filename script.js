@@ -122,7 +122,6 @@ let world = document.getElementById("world");
 let worldWidth = 3000;
 let worldHeight = 2000;
 
-let spacePressed = false;
 let movingBoard = false;
 
 let boardMouseX = 0;
@@ -162,10 +161,10 @@ function setupWorld() {
 
         boardArea.insertBefore(world, boardArea.firstChild);
 
-        world.appendChild(referenceImage);
-        world.appendChild(canvas);
-
     }
+
+    world.appendChild(referenceImage);
+    world.appendChild(canvas);
 
     boardArea.style.overflow = "auto";
     boardArea.style.position = "relative";
@@ -419,12 +418,16 @@ removeReference.addEventListener("click", function() {
 });
 
 
-// middle mouse button moves the reference image
-// space + left mouse moves the whole board
+// move the whole board with right mouse button
+
+boardArea.addEventListener("contextmenu", function(event) {
+    event.preventDefault();
+});
+
 
 boardArea.addEventListener("mousedown", function(event) {
 
-    if (spacePressed && event.button === 0) {
+    if (event.button === 2) {
 
         event.preventDefault();
 
@@ -438,6 +441,9 @@ boardArea.addEventListener("mousedown", function(event) {
 
         return;
     }
+
+
+    // middle mouse button moves reference image
 
     if (event.button !== 1 || !referenceLoaded) {
         return;
@@ -486,7 +492,7 @@ document.addEventListener("mousemove", function(event) {
 
 document.addEventListener("mouseup", function(event) {
 
-    if (event.button === 0) {
+    if (event.button === 2) {
         movingBoard = false;
     }
 
@@ -494,6 +500,12 @@ document.addEventListener("mouseup", function(event) {
         referenceDragging = false;
     }
 
+});
+
+
+window.addEventListener("blur", function() {
+    movingBoard = false;
+    referenceDragging = false;
 });
 
 
@@ -562,7 +574,7 @@ size.addEventListener("input", function() {
 
 canvas.addEventListener("pointerdown", function(event) {
 
-    if (spacePressed) {
+    if (event.button !== 0) {
         return;
     }
 
@@ -577,10 +589,6 @@ canvas.addEventListener("pointerdown", function(event) {
             saveHistory();
         }
 
-        return;
-    }
-
-    if (event.button !== 0 || event.target !== canvas) {
         return;
     }
 
@@ -775,11 +783,6 @@ grid.addEventListener("click", function() {
 
 document.addEventListener("keydown", function(event) {
 
-    if (event.code === "Space" && event.target.tagName !== "INPUT" && event.target.tagName !== "TEXTAREA") {
-        event.preventDefault();
-        spacePressed = true;
-    }
-
     if (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA") {
         return;
     }
@@ -819,23 +822,6 @@ document.addEventListener("keydown", function(event) {
         clear.click();
     }
 
-});
-
-
-document.addEventListener("keyup", function(event) {
-
-    if (event.code === "Space") {
-        spacePressed = false;
-        movingBoard = false;
-    }
-
-});
-
-
-window.addEventListener("blur", function() {
-    spacePressed = false;
-    movingBoard = false;
-    referenceDragging = false;
 });
 
 
