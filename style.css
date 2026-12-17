@@ -1,63 +1,141 @@
 
-main {
-    position: relative;
-    overflow: hidden;
-}
 body {
-    margin: 0;
-    padding: 15px;
-    background: #eeeeee;
-    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    font-family: Arial;
+    margin: 10px;
+    color: black;
 }
 
 h1 {
+    color: green;
     text-align: center;
 }
 
-.toolbar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 15px;
+h2 {
+    color: darkgreen;
 }
 
 button {
-    padding: 8px 14px;
-    cursor: pointer;
-}
-
-main {
-    width: 100%;
-    height: 75vh;
-    background: white;
+    background-color: white;
+    color: black;
+    padding: 7px;
+    margin: 5px;
     border: 1px solid black;
 }
 
-canvas {
+button:hover {
+    background-color: lightgreen;
+}
+
+button.active {
+    background-color: lightgreen;
+}
+
+input {
+    margin: 5px;
+}
+
+#login {
+    background-color: white;
+    padding: 15px;
+    margin: 20px;
+    border: 1px solid gray;
+    text-align: center;
+}
+
+#account {
+    padding: 10px;
+    text-align: right;
+}
+
+.toolbar {
+    background-color: white;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid gray;
+}
+
+.tool-group {
+    display: inline-block;
+    padding: 5px;
+    margin: 5px;
+    border: 1px solid lightgray;
+}
+
+.tool-label {
+    color: green;
+    margin: 5px;
+}
+
+#reference-tools {
+    background-color: white;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid gray;
+}
+
+.reference-control {
+    display: inline-block;
+    margin: 5px;
+    padding: 5px;
+}
+
+.reference-heading {
+    margin: 5px;
+}
+
+.reference-actions {
+    margin: 5px;
+}
+
+#workspace {
+    margin: 10px;
+}
+
+#board-area {
+    background-color: white;
+    border: 1px solid black;
     width: 100%;
-    height: 100%;
-    display: block;
-    touch-action: none;
+    height: 75vh;
+    overflow: auto;
+    position: relative;
 }
 
-main.grid-on {
-    background-image: radial-gradient(#cccccc 1px, transparent 1px);
-    background-size: 20px 20px;
-}
-
-#boardArea.grid-on {
-    background-color: #111;
-    background-image: radial-gradient(#444 1px, transparent 1px);
-    background-size: 20px 20px;
+#world {
+    position: relative;
 }
 
 #board {
-    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    z-index: 2;
 }
 
+#reference-image {
+    position: absolute;
+    z-index: 1;
+}
 
-button.active {
-    background: green;
-    color: white;
+#board-area.grid-on {
+    background-image: radial-gradient(gray 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.workspace-info {
+    background-color: white;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid gray;
+}
+
+.bottom-text {
+    text-align: center;
+    margin: 10px;
+    color: gray;
+}
+
+[hidden] {
+    display: none !important;
 }
