@@ -2,6 +2,7 @@
 require("dotenv").config();
 
 const express = require("express");
+
 const http = require("http");
 const { Server } = require("socket.io");
 const crypto = require("crypto");
@@ -13,19 +14,19 @@ const io = new Server(server);
 let rooms = {};
 
 
-app.get("/", function(req, res) {
+app.get("/", function (req, res) {
     res.sendFile(__dirname + "/index.html");
 });
 
-app.get("/style.css", function(req, res) {
+app.get("/style.css", function (req, res) {
     res.sendFile(__dirname + "/style.css");
 });
 
-app.get("/script.js", function(req, res) {
+app.get("/script.js", function (req, res) {
     res.sendFile(__dirname + "/script.js");
 });
 
-app.get("/firebase.js", function(req, res) {
+app.get("/firebase.js", function (req, res) {
     res.sendFile(__dirname + "/firebase.js");
 });
 
@@ -46,19 +47,21 @@ function makeRoomCode() {
 function leaveRoom(socket) {
 
     if (socket.data.roomCode) {
+
         socket.leave(socket.data.roomCode);
         socket.data.roomCode = null;
+
     }
 
 }
 
 
-io.on("connection", function(socket) {
+io.on("connection", function (socket) {
 
     console.log("A user connected");
 
 
-    socket.on("create-room", function(callback) {
+    socket.on("create-room", function (callback) {
 
         leaveRoom(socket);
 
@@ -69,7 +72,7 @@ io.on("connection", function(socket) {
         socket.join(code);
         socket.data.roomCode = code;
 
-        if (callback) {
+        if (typeof callback === "function") {
             callback({
                 success: true,
                 code: code
@@ -79,13 +82,13 @@ io.on("connection", function(socket) {
     });
 
 
-    socket.on("join-room", function(code, callback) {
+    socket.on("join-room", function (code, callback) {
 
         code = String(code).trim().toUpperCase();
 
         if (!rooms[code]) {
 
-            if (callback) {
+            if (typeof callback === "function") {
                 callback({
                     success: false,
                     message: "Group not found"
@@ -100,7 +103,7 @@ io.on("connection", function(socket) {
         socket.join(code);
         socket.data.roomCode = code;
 
-        if (callback) {
+        if (typeof callback === "function") {
             callback({
                 success: true,
                 code: code
@@ -110,11 +113,11 @@ io.on("connection", function(socket) {
     });
 
 
-    socket.on("leave-room", function(callback) {
+    socket.on("leave-room", function (callback) {
 
         leaveRoom(socket);
 
-        if (callback) {
+        if (typeof callback === "function") {
             callback({
                 success: true
             });
@@ -123,24 +126,21 @@ io.on("connection", function(socket) {
     });
 
 
-    socket.on("draw", function(data) {
+    socket.on("draw", function (data) {
 
         if (socket.data.roomCode) {
+
             socket.to(socket.data.roomCode).emit("draw", {
                 ...data,
                 userId: socket.id
             });
-        } else {
-            socket.broadcast.emit("draw", {
-                ...data,
-                userId: socket.id
-            });
+
         }
 
     });
 
 
-    socket.on("disconnect", function() {
+    socket.on("disconnect", function () {
         console.log("A user disconnected");
     });
 
@@ -149,6 +149,6 @@ io.on("connection", function(socket) {
 
 const PORT = process.env.PORT || 3000;
 
-server.listen(PORT, "0.0.0.0", function() {
+server.listen(PORT, "0.0.0.0", function () {
     console.log("Server is running on port " + PORT);
 });
