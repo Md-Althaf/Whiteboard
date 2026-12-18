@@ -4,10 +4,62 @@ const ctx = canvas.getContext("2d");
 
 const socket = io();
 
+const createRoom = document.getElementById("create-room");
+const joinRoom = document.getElementById("join-room");
+const roomCode = document.getElementById("room-code");
+const groupStatus = document.getElementById("group-status");
+
 let remoteDrawings = {};
 
 socket.on("connect", function() {
     console.log("connected to server");
+});
+
+
+createRoom.addEventListener("click", function() {
+
+    socket.emit("create-room", function(result) {
+
+        if (result.success) {
+
+            roomCode.value = result.code;
+            groupStatus.textContent = "Group: " + result.code;
+
+        } else {
+
+            groupStatus.textContent = "Could not create group";
+
+        }
+
+    });
+
+});
+
+
+joinRoom.addEventListener("click", function() {
+
+    let code = roomCode.value.trim();
+
+    if (!code) {
+        groupStatus.textContent = "Enter a group code first";
+        return;
+    }
+
+    socket.emit("join-room", code, function(result) {
+
+        if (result.success) {
+
+            roomCode.value = result.code;
+            groupStatus.textContent = "Group: " + result.code;
+
+        } else {
+
+            groupStatus.textContent = result.message;
+
+        }
+
+    });
+
 });
 
 
@@ -39,7 +91,6 @@ socket.on("draw", function(data) {
             ctx.beginPath();
             ctx.moveTo(drawing.startX, drawing.startY);
             ctx.lineTo(data.x, data.y);
-
         } else {
             ctx.beginPath();
             ctx.moveTo(drawing.x, drawing.y);
@@ -57,7 +108,6 @@ socket.on("draw", function(data) {
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.stroke();
-
         drawing.x = data.x;
         drawing.y = data.y;
     }
@@ -115,8 +165,6 @@ let history = [];
 let historyIndex = -1;
 
 
-// workspace settings
-
 let world = document.getElementById("world");
 
 let worldWidth = 3000;
@@ -130,8 +178,6 @@ let boardMouseY = 0;
 let boardScrollX = 0;
 let boardScrollY = 0;
 
-
-// reference image settings
 
 let referenceLoaded = false;
 
@@ -150,15 +196,12 @@ let referenceMouseX = 0;
 let referenceMouseY = 0;
 
 
-// make the bigger workspace
-
 function setupWorld() {
 
     if (!world) {
 
         world = document.createElement("div");
         world.id = "world";
-
         boardArea.insertBefore(world, boardArea.firstChild);
 
     }
@@ -267,8 +310,6 @@ function selectTool(tool) {
 }
 
 
-// reference image functions
-
 function updateReferenceImage() {
 
     referenceImage.style.left = referenceX + "px";
@@ -294,7 +335,6 @@ function resetReferenceImage() {
         world.clientHeight / height,
         1
     );
-
     width = width * scale;
     height = height * scale;
 
@@ -318,7 +358,6 @@ function showReferenceImage(file) {
     if (!file) {
         return;
     }
-
     let reader = new FileReader();
 
     reader.onload = function(event) {
@@ -342,7 +381,6 @@ function showReferenceImage(file) {
 
         referenceImage.src = event.target.result;
     };
-
     reader.readAsDataURL(file);
 }
 
@@ -368,7 +406,6 @@ referenceImageInput.addEventListener("change", function() {
 referenceOpacity.addEventListener("input", function() {
 
     referenceOpacityValue = referenceOpacity.value / 100;
-
     opacityValue.textContent = referenceOpacity.value + "%";
 
     referenceImage.style.opacity = referenceOpacityValue;
@@ -393,7 +430,6 @@ resetReference.addEventListener("click", function() {
 
 
 removeReference.addEventListener("click", function() {
-
     referenceImage.src = "";
 
     referenceImage.hidden = true;
@@ -418,8 +454,6 @@ removeReference.addEventListener("click", function() {
 });
 
 
-// move the whole board with right mouse button
-
 boardArea.addEventListener("contextmenu", function(event) {
     event.preventDefault();
 });
@@ -442,8 +476,6 @@ boardArea.addEventListener("mousedown", function(event) {
         return;
     }
 
-
-    // middle mouse button moves reference image
 
     if (event.button !== 1 || !referenceLoaded) {
         return;
@@ -468,7 +500,6 @@ document.addEventListener("mousemove", function(event) {
 
         let moveX = event.clientX - boardMouseX;
         let moveY = event.clientY - boardMouseY;
-
         boardArea.scrollLeft = boardScrollX - moveX;
         boardArea.scrollTop = boardScrollY - moveY;
 
@@ -509,8 +540,6 @@ window.addEventListener("blur", function() {
 });
 
 
-// mouse wheel zooms the reference image for now
-
 boardArea.addEventListener("wheel", function(event) {
 
     if (!referenceLoaded) {
@@ -520,7 +549,6 @@ boardArea.addEventListener("wheel", function(event) {
     event.preventDefault();
 
     let change = event.deltaY < 0 ? 5 : -5;
-
     let newZoom = Number(referenceZoom.value) + change;
 
     if (newZoom < 20) {
@@ -599,7 +627,6 @@ canvas.addEventListener("pointerdown", function(event) {
 
     startX = position.x;
     startY = position.y;
-
     if (currentTool === "line") {
         oldImage = ctx.getImageData(0, 0, canvas.width, canvas.height);
     }
@@ -742,7 +769,6 @@ imageInput.addEventListener("change", function() {
 
     let image = new Image();
     let reader = new FileReader();
-
     reader.onload = function(event) {
 
         image.onload = function() {
@@ -760,7 +786,6 @@ imageInput.addEventListener("change", function() {
 
             let x = (canvas.width - width) / 2;
             let y = (canvas.height - height) / 2;
-
             ctx.drawImage(image, x, y, width, height);
 
             saveHistory();
@@ -807,7 +832,6 @@ document.addEventListener("keydown", function(event) {
         event.preventDefault();
         undo.click();
     }
-
     if (event.ctrlKey && event.key.toLowerCase() === "y") {
         event.preventDefault();
         redo.click();
