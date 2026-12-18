@@ -1,4 +1,3 @@
-
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
@@ -154,7 +153,8 @@ const removeReference = document.getElementById("remove-reference");
 
 let currentTool = "pen";
 let currentColor = "#000000";
-let currentSize = 4;
+let currentSize = 2;
+let pixelRatio = window.devicePixelRatio || 1;
 
 let drawing = false;
 let startX = 0;
@@ -235,13 +235,15 @@ function setupWorld() {
 function resizeCanvas() {
     let oldImage = canvas.toDataURL();
 
-    canvas.width = canvas.clientWidth;
-    canvas.height = canvas.clientHeight;
+    canvas.width = worldWidth * pixelRatio;
+    canvas.height = worldHeight * pixelRatio;
+
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
     let image = new Image();
 
     image.onload = function() {
-        ctx.drawImage(image, 0, 0);
+        ctx.drawImage(image, 0, 0, worldWidth, worldHeight);
     };
 
     image.src = oldImage;
@@ -276,8 +278,8 @@ function loadHistory(index) {
     let image = new Image();
 
     image.onload = function() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(image, 0, 0);
+        ctx.clearRect(0, 0, worldWidth, worldHeight);
+        ctx.drawImage(image, 0, 0, worldWidth, worldHeight);
     };
 
     image.src = history[index];
@@ -857,8 +859,11 @@ auth.onAuthStateChanged(function(user) {
 
         setupWorld();
 
-        canvas.width = worldWidth;
-        canvas.height = worldHeight;
+        canvas.width = worldWidth * pixelRatio;
+        canvas.height = worldHeight * pixelRatio;
+
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        canvas.style.imageRendering = "auto";
 
         selectTool("pen");
         saveHistory();
