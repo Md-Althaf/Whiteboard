@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,48 +19,69 @@
 
     <div id="login">
 
-        <h1>My Whiteboard</h1>
-
-        <h2>Welcome to Whiteboard</h2>
+        <h1>Whiteboard</h1>
 
         <p>Sign in to continue</p>
 
         <button id="google-login">
-            Sign in with Google
+            Continue with Google
         </button>
 
     </div>
 
 
-    <div id="account" hidden>
+    <header id="account" hidden>
 
-        <span id="user-name"></span>
+        <div class="top-left">
+            Whiteboard
+        </div>
 
-        <button id="logout">
-            Logout
-        </button>
+        <div class="top-right">
 
-        <div id="group-panel">
+            <details class="menu">
 
-            <h3>My Group</h3>
+                <summary id="user-name">
+                    Account
+                </summary>
 
-            <button id="create-room">
-                Create Group
-            </button>
+                <button id="logout">
+                    Logout
+                </button>
 
-            <br>
+            </details>
 
-            <input type="text" id="room-code" placeholder="Enter group code">
 
-            <button id="join-room">
-                Join Group
-            </button>
+            <details class="menu group-menu">
 
-            <p id="group-status">Not in a group</p>
+                <summary>
+                    Group
+                </summary>
+
+                <div id="group-panel">
+
+                    <button id="create-room">
+                        Create Group
+                    </button>
+
+                    <div class="join-group">
+
+                        <input type="text" id="room-code" placeholder="Group code">
+
+                        <button id="join-room">
+                            Join
+                        </button>
+
+                    </div>
+
+                    <p id="group-status">Not in a group</p>
+
+                </div>
+
+            </details>
 
         </div>
 
-    </div>
+    </header>
 
 
     <button id="tools-toggle" hidden>
@@ -69,15 +91,12 @@
 
     <aside id="tools-drawer" hidden>
 
-
-        <h2>Whiteboard Tools</h2>
-
-        <p>Drawing tools</p>
+        <h2>Tools</h2>
 
 
         <div class="toolbar" hidden>
 
-            <h3>Tools</h3>
+            <h3>Drawing</h3>
 
             <button id="pen">
                 Pen
@@ -98,15 +117,13 @@
 
             <hr>
 
-            <h3>Drawing Style</h3>
+            <h3>Style</h3>
 
             <label for="color">
                 Color
             </label>
 
             <input type="color" id="color" value="#000000">
-
-            <br>
 
             <label for="size">
                 Size
@@ -164,10 +181,8 @@
 
             <h3>Reference Image</h3>
 
-            <p>Add an image to use as a drawing guide.</p>
-
             <button id="add-reference-image">
-                Upload Reference Image
+                Upload Image
             </button>
 
             <input type="file" id="reference-image-input" accept="image/*" hidden>
@@ -181,9 +196,7 @@
 
                 <input type="range" id="reference-opacity" min="0" max="100" value="50">
 
-                <span id="opacity-value">
-                    50%
-                </span>
+                <span id="opacity-value">50%</span>
 
             </div>
 
@@ -196,9 +209,7 @@
 
                 <input type="range" id="reference-zoom" min="10" max="300" value="100">
 
-                <span id="zoom-value">
-                    100%
-                </span>
+                <span id="zoom-value">100%</span>
 
             </div>
 
