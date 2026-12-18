@@ -1,13 +1,16 @@
+
 require("dotenv").config();
 
 const express = require("express");
-
 const http = require("http");
 const { Server } = require("socket.io");
+const crypto = require("crypto");
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+
+let rooms = {};
 
 
 app.get("/", function(req, res) {
@@ -27,20 +30,115 @@ app.get("/firebase.js", function(req, res) {
 });
 
 
+function makeRoomCode() {
+
+    let code = "";
+
+    do {
+        code = "BOARD" + crypto.randomInt(1000, 10000);
+    } while (rooms[code]);
+
+    return code;
+
+}
+
+
+function leaveRoom(socket) {
+
+    if (socket.data.roomCode) {
+        socket.leave(socket.data.roomCode);
+        socket.data.roomCode = null;
+    }
+
+}
+
+
 io.on("connection", function(socket) {
 
     console.log("A user connected");
 
-    socket.on("draw", function(data) {
 
-        console.log("Drawing received:", data);
+    socket.on("create-room", function(callback) {
 
-        socket.broadcast.emit("draw", {
-            ...data,
-            userId: socket.id
-        });
+        leaveRoom(socket);
+
+        let code = makeRoomCode();
+
+        rooms[code] = true;
+
+        socket.join(code);
+        socket.data.roomCode = code;
+
+        if (callback) {
+            callback({
+                success: true,
+                code: code
+            });
+        }
 
     });
+
+
+    socket.on("join-room", function(code, callback) {
+
+        code = String(code).trim().toUpperCase();
+
+        if (!rooms[code]) {
+
+            if (callback) {
+                callback({
+                    success: false,
+                    message: "Group not found"
+                });
+            }
+
+            return;
+        }
+
+        leaveRoom(socket);
+
+        socket.join(code);
+        socket.data.roomCode = code;
+
+        if (callback) {
+            callback({
+                success: true,
+                code: code
+            });
+        }
+
+    });
+
+
+    socket.on("leave-room", function(callback) {
+
+        leaveRoom(socket);
+
+        if (callback) {
+            callback({
+                success: true
+            });
+        }
+
+    });
+
+
+    socket.on("draw", function(data) {
+
+        if (socket.data.roomCode) {
+            socket.to(socket.data.roomCode).emit("draw", {
+                ...data,
+                userId: socket.id
+            });
+        } else {
+            socket.broadcast.emit("draw", {
+                ...data,
+                userId: socket.id
+            });
+        }
+
+    });
+
 
     socket.on("disconnect", function() {
         console.log("A user disconnected");
