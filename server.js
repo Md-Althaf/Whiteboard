@@ -30,6 +30,29 @@ app.get("/firebase.js", function (req, res) {
     res.sendFile(__dirname + "/firebase.js");
 });
 
+app.get("/firebase-config.js", function (req, res) {
+
+    const config = {
+        apiKey: process.env.FIREBASE_API_KEY,
+        authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+        projectId: process.env.FIREBASE_PROJECT_ID,
+        storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+        messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+        appId: process.env.FIREBASE_APP_ID
+    };
+
+    if (Object.values(config).some(function(value) {
+        return !value;
+    })) {
+        return res.status(500).send("Firebase configuration is missing");
+    }
+
+    res.type("application/javascript");
+
+    res.send("window.firebaseConfig = " + JSON.stringify(config) + ";");
+
+});
+
 
 function makeRoomCode() {
 
