@@ -1,26 +1,18 @@
-
 body {
-    background-color: #eeeeee;
+    margin: 0;
+    padding: 0;
     font-family: Arial;
-    margin: 10px;
+    background-color: #eeeeee;
     color: black;
-}
-
-h1 {
-    color: green;
-    text-align: center;
-}
-
-h2 {
-    color: darkgreen;
+    overflow: hidden;
 }
 
 button {
-    background-color: white;
-    color: black;
-    padding: 7px;
+    padding: 8px;
     margin: 5px;
-    border: 1px solid black;
+    background-color: white;
+    border: 1px solid gray;
+    cursor: pointer;
 }
 
 button:hover {
@@ -36,69 +28,34 @@ input {
 }
 
 #login {
+    position: fixed;
+    top: 40%;
+    left: 35%;
     background-color: white;
-    padding: 15px;
-    margin: 20px;
+    padding: 20px;
     border: 1px solid gray;
     text-align: center;
+    z-index: 30;
 }
 
 #account {
-    padding: 10px;
-    text-align: right;
-}
-
-.toolbar {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 35;
     background-color: white;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid gray;
-}
-
-.tool-group {
-    display: inline-block;
     padding: 5px;
-    margin: 5px;
-    border: 1px solid lightgray;
-}
-
-.tool-label {
-    color: green;
-    margin: 5px;
-}
-
-#reference-tools {
-    background-color: white;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid gray;
-}
-
-.reference-control {
-    display: inline-block;
-    margin: 5px;
-    padding: 5px;
-}
-
-.reference-heading {
-    margin: 5px;
-}
-
-.reference-actions {
-    margin: 5px;
-}
-
-#workspace {
-    margin: 10px;
 }
 
 #board-area {
-    background-color: white;
-    border: 1px solid black;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 75vh;
+    height: 100%;
+    background-color: white;
     overflow: auto;
-    position: relative;
+    z-index: 1;
 }
 
 #world {
@@ -118,22 +75,73 @@ input {
     z-index: 1;
 }
 
-#board-area.grid-on {
-    background-image: radial-gradient(gray 1px, transparent 1px);
-    background-size: 20px 20px;
+#tools-toggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 40;
+    background-color: black;
+    color: white;
+    border: 1px solid gray;
+    padding: 10px 15px;
 }
 
-.workspace-info {
+#tools-toggle.open {
+    left: 285px;
+}
+
+#tools-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 100%;
+    background-color: #eeeeee;
+    border-right: 1px solid gray;
+    padding: 10px;
+    overflow-y: auto;
+    z-index: 30;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+}
+
+#tools-drawer.open {
+    transform: translateX(0);
+}
+
+.toolbar {
+    display: block;
     background-color: white;
-    padding: 8px;
-    margin-top: 5px;
+    padding: 10px;
     border: 1px solid gray;
 }
 
-.bottom-text {
-    text-align: center;
-    margin: 10px;
-    color: gray;
+.toolbar button {
+    display: inline-block;
+}
+
+.tool-group {
+    margin: 5px;
+    padding: 5px;
+}
+
+#reference-tools {
+    background-color: white;
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+.reference-control {
+    margin: 10px 0;
+}
+
+.reference-control input {
+    width: 100px;
+}
+
+#board-area.grid-on {
+    background-image: radial-gradient(gray 1px, transparent 1px);
+    background-size: 20px 20px;
 }
 
 [hidden] {
