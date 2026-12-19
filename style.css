@@ -1,28 +1,28 @@
-
 body {
     margin: 0;
     padding: 0;
     font-family: Arial;
-    background-color: #ffffff;
-    color: black;
+    background-color: #f5f5f5;
+    color: #222222;
     overflow: hidden;
 }
 
 button {
     padding: 8px 12px;
-    background-color: #111111;
-    color: white;
-    border: 1px solid #333333;
+    background-color: white;
+    color: #222222;
+    border: 1px solid #dddddd;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 6px;
 }
 
 button:hover {
-    background-color: #174d30;
+    background-color: #eeeeee;
 }
 
 button.active {
-    background-color: #174d30;
+    background-color: #e3e9ff;
+    border-color: #a8b5ed;
 }
 
 input {
@@ -34,11 +34,11 @@ input {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #111111;
-    color: white;
+    background-color: white;
+    color: #222222;
     padding: 30px;
-    border: 1px solid #333333;
-    border-radius: 8px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
     text-align: center;
     z-index: 30;
     width: 260px;
@@ -49,7 +49,7 @@ input {
 }
 
 #login p {
-    color: #aaaaaa;
+    color: #888888;
 }
 
 #account {
@@ -59,8 +59,9 @@ input {
     width: 100%;
     height: 55px;
     box-sizing: border-box;
-    background-color: #111111;
-    color: white;
+    background-color: white;
+    color: #222222;
+    border-bottom: 1px solid #e5e5e5;
     z-index: 35;
     display: flex;
     align-items: center;
@@ -69,37 +70,52 @@ input {
 }
 
 .top-left {
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    background-color: #222222;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
 }
 
 .top-right {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
 }
 
 .menu {
     position: relative;
 }
 
-.menu summary {
+.menu summary,
+.reference-menu summary {
     cursor: pointer;
     list-style: none;
     padding: 9px 12px;
-    border-radius: 5px;
-    color: white;
+    border-radius: 6px;
+    font-size: 13px;
 }
 
-.menu summary::-webkit-details-marker {
+.menu summary::-webkit-details-marker,
+.reference-menu summary::-webkit-details-marker {
     display: none;
 }
 
-.menu summary:hover {
-    background-color: #292929;
-}
-
-.menu[open] summary {
-    background-color: #292929;
+.menu summary:hover,
+.reference-menu summary:hover {
+    background-color: #eeeeee;
 }
 
 .menu button {
@@ -112,6 +128,9 @@ input {
     right: 0;
     top: 42px;
     width: 110px;
+    background-color: white;
+    box-shadow: 0 4px 15px #00000015;
+    z-index: 50;
 }
 
 #group-panel {
@@ -120,9 +139,10 @@ input {
     top: 42px;
     width: 210px;
     padding: 12px;
-    background-color: #111111;
-    border: 1px solid #333333;
-    border-radius: 6px;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px #00000015;
 }
 
 #group-panel button {
@@ -139,16 +159,16 @@ input {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background-color: #222222;
-    color: white;
-    border: 1px solid #444444;
-    border-radius: 4px;
+    background-color: white;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
     padding: 8px;
 }
 
 #group-status {
     font-size: 12px;
-    color: #aaaaaa;
+    color: #888888;
     margin-bottom: 0;
 }
 
@@ -182,72 +202,143 @@ input {
 
 #tools-toggle {
     position: fixed;
-    top: 70px;
-    left: 15px;
-    z-index: 40;
-    background-color: #111111;
-    color: white;
-    border: 1px solid #333333;
-    padding: 10px 15px;
-}
-
-#tools-toggle.open {
-    left: 285px;
+    top: 68px;
+    left: 12px;
+    z-index: 41;
+    background-color: white;
+    border: 1px solid #dddddd;
+    font-size: 18px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
 }
 
 #tools-drawer {
     position: fixed;
-    top: 55px;
-    left: 0;
-    width: 270px;
-    height: calc(100% - 55px);
+    top: 65px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 90px);
     box-sizing: border-box;
-    background-color: #eeeeee;
-    border-right: 1px solid #cccccc;
-    padding: 10px;
-    overflow-y: auto;
-    z-index: 30;
-    transform: translateX(-100%);
-    transition: transform 0.3s;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+    padding: 6px;
+    z-index: 40;
+    transform: translate(-50%, -150%);
+    transition: transform 0.2s;
 }
 
 #tools-drawer.open {
-    transform: translateX(0);
+    transform: translate(-50%, 0);
 }
 
 .toolbar {
-    display: block;
-    background-color: white;
-    padding: 10px;
-    border: 1px solid #cccccc;
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
-.toolbar button {
-    display: inline-block;
-    margin: 3px;
+.tool-buttons {
+    display: flex;
+    align-items: center;
+    gap: 3px;
 }
 
-.tool-group {
-    margin: 5px;
-    padding: 5px;
+.tool-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 19px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    border-radius: 6px;
+}
+
+.tool-button:hover {
+    background-color: #eeeeee;
+}
+
+.tool-button.active {
+    background-color: #e3e9ff;
+    border-color: #a8b5ed;
+}
+
+.tool-divider {
+    width: 1px;
+    height: 27px;
+    background-color: #e5e5e5;
+    margin: 0 3px;
+}
+
+.style-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.style-controls label {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.color-icon {
+    color: #333333;
+}
+
+#color {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+#size {
+    width: 75px;
+    cursor: pointer;
+}
+
+.reference-menu {
+    position: relative;
 }
 
 #reference-tools {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 230px;
+    padding: 12px;
     background-color: white;
-    padding: 10px;
-    border: 1px solid #cccccc;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+#reference-tools h3 {
+    margin-top: 0;
+}
+
+#reference-tools button {
+    margin: 3px 0;
 }
 
 .reference-control {
-    margin: 10px 0;
+    margin: 12px 0;
+    font-size: 13px;
 }
 
 .reference-control input {
-    width: 100px;
+    width: 110px;
+}
+
+.reference-control span {
+    color: #777777;
 }
 
 #board-area.grid-on {
-    background-image: radial-gradient(gray 1px, transparent 1px);
+    background-image: radial-gradient(#cccccc 1px, transparent 1px);
     background-size: 20px 20px;
 }
 

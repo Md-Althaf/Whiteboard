@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,53 +23,33 @@
 
         <p>Sign in to continue</p>
 
-        <button id="google-login">
-            Continue with Google
-        </button>
+        <button id="google-login">Sign in with Google</button>
 
     </div>
 
 
-    <header id="account" hidden>
+    <div id="account" hidden>
 
         <div class="top-left">
+            <span class="logo-mark">W</span>
             Whiteboard
         </div>
 
         <div class="top-right">
 
-            <details class="menu">
-
-                <summary id="user-name">
-                    Account
-                </summary>
-
-                <button id="logout">
-                    Logout
-                </button>
-
-            </details>
-
-
             <details class="menu group-menu">
 
-                <summary>
-                    Group
-                </summary>
+                <summary>Group</summary>
 
                 <div id="group-panel">
 
-                    <button id="create-room">
-                        Create Group
-                    </button>
+                    <button id="create-room">Create Group</button>
 
                     <div class="join-group">
 
                         <input type="text" id="room-code" placeholder="Group code">
 
-                        <button id="join-room">
-                            Join
-                        </button>
+                        <button id="join-room">Join</button>
 
                     </div>
 
@@ -79,172 +59,148 @@
 
             </details>
 
+
+            <details class="menu">
+
+                <summary id="user-name">Account</summary>
+
+                <button id="logout">Logout</button>
+
+            </details>
+
         </div>
 
-    </header>
+    </div>
 
 
-    <button id="tools-toggle" hidden>
-        Tools
-    </button>
+    <button id="tools-toggle" hidden>☰</button>
 
 
     <aside id="tools-drawer" hidden>
 
-        <h2>Tools</h2>
-
-
         <div class="toolbar" hidden>
 
-            <h3>Drawing</h3>
+            <div class="tool-buttons">
 
-            <button id="pen">
-                Pen
-            </button>
+                <button id="pen" class="tool-button active" title="Draw">
+                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/pencil.svg" width="24" height="24">
+                </button>
 
-            <button id="eraser">
-                Eraser
-            </button>
+                <button id="eraser" class="tool-button" title="Eraser">
+                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/eraser.svg" width="24" height="24">
+                </button>
 
-            <button id="line">
-                Line
-            </button>
+                <button id="line" class="tool-button" title="Line">
+                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/arrow-right.svg" width="24" height="24">
+                </button>
 
-            <button id="text">
-                Text
-            </button>
-
-
-            <hr>
-
-            <h3>Style</h3>
-
-            <label for="color">
-                Color
-            </label>
-
-            <input type="color" id="color" value="#000000">
-
-            <label for="size">
-                Size
-            </label>
-
-            <input type="range" id="size" min="1" max="30" value="4">
-
-
-            <hr>
-
-            <h3>History</h3>
-
-            <button id="undo">
-                Undo
-            </button>
-
-            <button id="redo">
-                Redo
-            </button>
-
-
-            <hr>
-
-            <h3>Board</h3>
-
-            <button id="clear">
-                Clear
-            </button>
-
-            <button id="save">
-                Save
-            </button>
-
-            <button id="grid">
-                Grid
-            </button>
-
-
-            <hr>
-
-            <h3>Images</h3>
-
-            <button id="add-image">
-                Add Image
-            </button>
-
-            <input type="file" id="image-input" accept="image/*" hidden>
-
-        </div>
-
-
-        <hr>
-
-        <div id="reference-tools">
-
-            <h3>Reference Image</h3>
-
-            <button id="add-reference-image">
-                Upload Image
-            </button>
-
-            <input type="file" id="reference-image-input" accept="image/*" hidden>
-
-
-            <div class="reference-control">
-
-                <label for="reference-opacity">
-                    Opacity
-                </label>
-
-                <input type="range" id="reference-opacity" min="0" max="100" value="50">
-
-                <span id="opacity-value">50%</span>
+                <button id="text" class="tool-button" title="Text">
+                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/typography.svg" width="24" height="24">
+                </button>
 
             </div>
 
 
-            <div class="reference-control">
+            <div class="tool-divider"></div>
 
-                <label for="reference-zoom">
-                    Zoom
-                </label>
 
-                <input type="range" id="reference-zoom" min="10" max="300" value="100">
+            <div class="style-controls">
 
-                <span id="zoom-value">100%</span>
+                <label for="color" class="color-icon">●</label>
+                <input type="color" id="color" value="#000000">
+
+                <input type="range" id="size" min="1" max="30" value="2">
 
             </div>
 
 
-            <button id="reset-reference">
-                Reset Position
-            </button>
+            <div class="tool-divider"></div>
 
-            <button id="remove-reference">
-                Remove Image
-            </button>
 
-            <p>
-                Middle mouse button moves the reference image.
-            </p>
+            <div class="tool-buttons">
+
+                <button id="undo" class="tool-button" title="Undo">↶</button>
+
+                <button id="redo" class="tool-button" title="Redo">↷</button>
+
+                <button id="clear" class="tool-button" title="Clear">⌫</button>
+
+                <button id="save" class="tool-button" title="Save">↓</button>
+
+                <button id="grid" class="tool-button" title="Grid">▦</button>
+
+                <button id="add-image" class="tool-button" title="Add Image">
+                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/photo.svg" width="24" height="24">
+                </button>
+
+                <input type="file" id="image-input" accept="image/*" hidden>
+
+            </div>
+
+
+            <div class="tool-divider"></div>
+
+
+            <details class="reference-menu">
+
+                <summary>Image</summary>
+
+                <div id="reference-tools">
+
+                    <h3>Reference Image</h3>
+
+                    <button id="add-reference-image">Add Image</button>
+
+                    <input type="file" id="reference-image-input" accept="image/*" hidden>
+
+                    <div class="reference-control">
+
+                        <label for="reference-opacity">Opacity</label>
+
+                        <input type="range" id="reference-opacity" min="0" max="100" value="100">
+
+                        <span id="opacity-value">100%</span>
+
+                    </div>
+
+                    <div class="reference-control">
+
+                        <label for="reference-zoom">Zoom</label>
+
+                        <input type="range" id="reference-zoom" min="10" max="200" value="100">
+
+                        <span id="zoom-value">100%</span>
+
+                    </div>
+
+                    <button id="reset-reference">Reset</button>
+
+                    <button id="remove-reference">Remove</button>
+
+                </div>
+
+            </details>
 
         </div>
 
     </aside>
 
 
-    <main id="board-area" hidden>
+    <div id="board-area" hidden>
 
-        <img id="reference-image" hidden draggable="false">
+        <div id="reference-image"></div>
 
         <canvas id="board"></canvas>
 
-    </main>
+    </div>
 
 
-    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 
-    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
     <script src="/firebase-config.js"></script>
+
     <script src="/firebase.js"></script>
 
     <script src="/socket.io/socket.io.js"></script>
@@ -254,38 +210,38 @@
 
     <script>
 
-        const toolsButton = document.getElementById("tools-toggle");
+        const toolsToggle = document.getElementById("tools-toggle");
         const toolsDrawer = document.getElementById("tools-drawer");
 
-        toolsButton.addEventListener("click", function () {
+        toolsToggle.addEventListener("click", function() {
 
             toolsDrawer.classList.toggle("open");
-            toolsButton.classList.toggle("open");
+            toolsToggle.classList.toggle("open");
 
         });
 
 
-        auth.onAuthStateChanged(function (user) {
+        auth.onAuthStateChanged(function(user) {
 
             if (user) {
 
-                toolsButton.hidden = false;
+                toolsToggle.hidden = false;
                 toolsDrawer.hidden = false;
+
+                toolsDrawer.classList.add("open");
 
             } else {
 
-                toolsButton.hidden = true;
+                toolsToggle.hidden = true;
                 toolsDrawer.hidden = true;
 
                 toolsDrawer.classList.remove("open");
-                toolsButton.classList.remove("open");
 
             }
 
         });
 
     </script>
-
 
 </body>
 
